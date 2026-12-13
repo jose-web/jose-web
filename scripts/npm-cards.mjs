@@ -101,7 +101,7 @@ async function collect() {
 }
 
 /** Puntos de la gráfica de descargas semanales (como la de npmjs.com) dentro de la caja x,y,w,h de la plantilla. */
-function sparkline(weekly, x = 250, y = 76, w = 135, h = 28) {
+function sparkline(weekly, x = 235, y = 60, w = 135, h = 28) {
   if (weekly.length < 2) return { line: '', area: '' };
   const max = Math.max(...weekly, 1);
   const line = weekly
@@ -120,7 +120,7 @@ function render(template, values) {
 
 function card(template, pkg, t) {
   const stars = compact(pkg.stars);
-  const downloadsX = 20 + 20 + stars.length * 8 + 22;
+  const downloadsX = 20 + stars.length * 8 + 22;
   const spark = sparkline(pkg.weekly);
   return render(template, {
     ...t,
@@ -139,7 +139,7 @@ function card(template, pkg, t) {
 const picture = (pkg) =>
   `<a href="https://www.npmjs.com/package/${pkg.name}" target="_blank"><picture>` +
   `<source media="(prefers-color-scheme: dark)" srcset="${IMG_DIR}/${slug(pkg.name)}-dark.svg">` +
-  `<img src="${IMG_DIR}/${slug(pkg.name)}-light.svg" alt="${esc(pkg.name)}" width="49%"></picture></a>`;
+  `<img src="${IMG_DIR}/${slug(pkg.name)}-light.svg" alt="${esc(pkg.name)}" width="100%"></picture></a>`;
 
 const [pkgs, template] = await Promise.all([collect(), readFile(TEMPLATE, 'utf8')]);
 await mkdir(IMG_DIR, { recursive: true });
@@ -155,12 +155,11 @@ const stale = (await readdir(IMG_DIR)).filter((f) => /-(light|dark)\.svg$/.test(
 await Promise.all(stale.map((f) => unlink(`${IMG_DIR}/${f}`)));
 if (stale.length) console.log(`borradas: ${stale.join(', ')}`);
 
-// Tarjetas separadas, de dos en dos: en cada párrafo van las dos tarjetas y, justo debajo,
-// los botones de cada una (GitHub, npm, Website). Cada botón es su propia imagen porque en GitHub
-// una imagen solo puede llevar un enlace; son los mismos SVG para todos los paquetes.
-// Un botón que falta (paquete sin repo o sin web) se rellena con un hueco transparente
-// para que los botones de la segunda tarjeta sigan alineados con ella.
-const BUTTON_W = '15.9%';
+// Tabla de dos columnas: cada celda es una tarjeta (el marco es el borde de la celda) con la imagen
+// de datos y debajo los botones GitHub, npm y Website. Cada botón es su propia imagen porque en
+// GitHub una imagen solo puede llevar un enlace; son los mismos SVG para todos los paquetes.
+// Un botón que falta (paquete sin repo o sin web) se rellena con un hueco transparente.
+const BUTTON_W = '32%';
 const themed = (path, alt) =>
   `<picture><source media="(prefers-color-scheme: dark)" srcset="${path}-dark.svg">` +
   `<img src="${path}-light.svg" alt="${esc(alt)}" width="${BUTTON_W}"></picture>`;
@@ -174,12 +173,13 @@ const buttons = (pkg) =>
     pkg.homepage ? button('website', pkg.homepage, `Website of ${pkg.name}`) : gap,
   ].join(' ');
 
+const cell = (pkg) => ['<td width="50%" valign="top">', `  ${picture(pkg)}`, `  <p>${buttons(pkg)}</p>`, '</td>'].join('\n');
+
 const rows = [];
 for (let i = 0; i < pkgs.length; i += 2) {
-  const pair = pkgs.slice(i, i + 2);
-  rows.push(['<p>', ...pair.map((p) => `  ${picture(p)}`), '  <br>', ...pair.map((p) => `  ${buttons(p)}`), '</p>'].join('\n'));
+  rows.push(`<tr>\n${pkgs.slice(i, i + 2).map(cell).join('\n')}\n</tr>`);
 }
-const cards = rows.join('\n\n');
+const cards = `<table>\n${rows.join('\n')}\n</table>`;
 const readme = await readFile(README, 'utf8');
 const block = /<!-- npm-cards:start -->[\s\S]*?<!-- npm-cards:end -->/;
 if (!block.test(readme)) throw new Error('README sin marcadores npm-cards');
