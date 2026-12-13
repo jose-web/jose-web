@@ -1,0 +1,44 @@
+# .github/workflows/npm-cards.yml
+name: README
+
+on:
+  schedule:
+    - cron: '0 5 1 * *' # día 1 de cada mes, 06:00 en Madrid (hora de invierno; GitHub usa UTC)
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/npm-cards.mjs
+      - scripts/stack.mjs
+      - templates/npm-card.svg
+      - .github/workflows/npm-cards.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Stack (etiquetas del repo) y tarjetas npm
+        run: |
+          node scripts/stack.mjs
+          node scripts/npm-cards.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md img
+          git diff --cached --quiet || (git commit -m "chore: update README" && git push)
