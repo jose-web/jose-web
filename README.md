@@ -3,9 +3,9 @@
 </p>
 
 <p>
-  <a href="https://www.linkedin.com/in/jose-web"><picture><source media="(prefers-color-scheme: dark)" srcset="img/links/linkedin-dark.svg"><img src="img/links/linkedin-light.svg" alt="LinkedIn /jose-web"></picture></a>
-  <a href="https://jose-web.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="img/links/web-dark.svg"><img src="img/links/web-light.svg" alt="jose-web.github.io"></picture></a>
-  <a href="https://www.npmjs.com/org/some-angular-utils"><picture><source media="(prefers-color-scheme: dark)" srcset="img/links/npm-dark.svg"><img src="img/links/npm-light.svg" alt="npm @some-angular-utils"></picture></a>
+  <a href="https://www.linkedin.com/in/jose-web" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/links/linkedin-dark.svg"><img src="img/links/linkedin-light.svg" alt="LinkedIn /jose-web"></picture></a>
+  <a href="https://jose-web.github.io" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/links/web-dark.svg"><img src="img/links/web-light.svg" alt="jose-web.github.io"></picture></a>
+  <a href="https://www.npmjs.com/org/some-angular-utils" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/links/npm-dark.svg"><img src="img/links/npm-light.svg" alt="npm @some-angular-utils"></picture></a>
 </p>
 
 <!-- stack:start -->
@@ -20,19 +20,34 @@
 ## npm packages
 
 <!-- npm-cards:start -->
-<p>
-  <a href="https://www.npmjs.com/package/@some-angular-utils/table"><picture><source media="(prefers-color-scheme: dark)" srcset="img/npm/some-angular-utils-table-dark.svg"><img src="img/npm/some-angular-utils-table-light.svg" alt="@some-angular-utils/table" width="49%"></picture></a>
-  <a href="https://www.npmjs.com/package/@some-angular-utils/filter"><picture><source media="(prefers-color-scheme: dark)" srcset="img/npm/some-angular-utils-filter-dark.svg"><img src="img/npm/some-angular-utils-filter-light.svg" alt="@some-angular-utils/filter" width="49%"></picture></a>
-</p>
-
-<p>
-  <a href="https://www.npmjs.com/package/@some-angular-utils/paginator"><picture><source media="(prefers-color-scheme: dark)" srcset="img/npm/some-angular-utils-paginator-dark.svg"><img src="img/npm/some-angular-utils-paginator-light.svg" alt="@some-angular-utils/paginator" width="49%"></picture></a>
-  <a href="https://www.npmjs.com/package/@some-angular-utils/date-range-picker"><picture><source media="(prefers-color-scheme: dark)" srcset="img/npm/some-angular-utils-date-range-picker-dark.svg"><img src="img/npm/some-angular-utils-date-range-picker-light.svg" alt="@some-angular-utils/date-range-picker" width="49%"></picture></a>
-</p>
-
-<p>
-  <a href="https://www.npmjs.com/package/@some-angular-utils/modal"><picture><source media="(prefers-color-scheme: dark)" srcset="img/npm/some-angular-utils-modal-dark.svg"><img src="img/npm/some-angular-utils-modal-light.svg" alt="@some-angular-utils/modal" width="49%"></picture></a>
-</p>
+<table>
+<tr>
+<td width="50%" valign="top">
+  <a href="https://www.npmjs.com/package/@some-angular-utils/table" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/npm/some-angular-utils-table-dark.svg"><img src="img/npm/some-angular-utils-table-light.svg" alt="@some-angular-utils/table" width="100%"></picture></a>
+  <p><a href="https://www.npmjs.com/package/@some-angular-utils/table" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/buttons/npm-dark.svg"><img src="img/buttons/npm-light.svg" alt="@some-angular-utils/table on npm" width="48%"></picture></a> <a href="https://some-angular-utils.github.io/table" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/buttons/website-dark.svg"><img src="img/buttons/website-light.svg" alt="Website of @some-angular-utils/table" width="48%"></picture></a></p>
+</td>
+<td width="50%" valign="top">
+  <a href="https://www.npmjs.com/package/@some-angular-utils/filter" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/npm/some-angular-utils-filter-dark.svg"><img src="img/npm/some-angular-utils-filter-light.svg" alt="@some-angular-utils/filter" width="100%"></picture></a>
+  <p><a href="https://www.npmjs.com/package/@some-angular-utils/filter" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/buttons/npm-dark.svg"><img src="img/buttons/npm-light.svg" alt="@some-angular-utils/filter on npm" width="48%"></picture></a> <a href="https://some-angular-utils.github.io/filter" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/buttons/website-dark.svg"><img src="img/buttons/website-light.svg" alt="Website of @some-angular-utils/filter" width="48%"></picture></a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+  <a href="https://www.npmjs.com/package/@some-angular-utils/paginator" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/npm/some-angular-utils-paginator-dark.svg"><img src="img/npm/some-angular-utils-paginator-light.svg" alt="@some-angular-utils/paginator" width="100%"></picture></a>
+  <p><a href="https://www.npmjs.com/package/@some-angular-utils/paginator" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/buttons/npm-dark.svg"><img src="img/buttons/npm-light.svg" alt="@some-angular-utils/paginator on npm" width="48%"></picture></a></p>
+</td>
+<td width="50%" valign="top">
+  <a href="https://www.npmjs.com/package/@some-angular-utils/date-range-picker" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/npm/some-angular-utils-date-range-picker-dark.svg"><img src="img/npm/some-angular-utils-date-range-picker-light.svg" alt="@some-angular-utils/date-range-picker" width="100%"></picture></a>
+  <p><a href="https://www.npmjs.com/package/@some-angular-utils/date-range-picker" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/buttons/npm-dark.svg"><img src="img/buttons/npm-light.svg" alt="@some-angular-utils/date-range-picker on npm" width="48%"></picture></a> <a href="https://some-angular-utils.github.io/date-range-picker" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/buttons/website-dark.svg"><img src="img/buttons/website-light.svg" alt="Website of @some-angular-utils/date-range-picker" width="48%"></picture></a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+  <a href="https://www.npmjs.com/package/@some-angular-utils/modal" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/npm/some-angular-utils-modal-dark.svg"><img src="img/npm/some-angular-utils-modal-light.svg" alt="@some-angular-utils/modal" width="100%"></picture></a>
+  <p><a href="https://www.npmjs.com/package/@some-angular-utils/modal" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/buttons/npm-dark.svg"><img src="img/buttons/npm-light.svg" alt="@some-angular-utils/modal on npm" width="48%"></picture></a> <a href="https://some-angular-utils.github.io/modal" target="_blank"><picture><source media="(prefers-color-scheme: dark)" srcset="img/buttons/website-dark.svg"><img src="img/buttons/website-light.svg" alt="Website of @some-angular-utils/modal" width="48%"></picture></a></p>
+</td>
+</tr>
+</table>
 <!-- npm-cards:end -->
 
 ---

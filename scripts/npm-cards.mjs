@@ -89,6 +89,7 @@ async function collect() {
       return {
         name,
         desc: cleanDescription(packument?.description),
+        homepage: packument?.homepage ?? null,
         stars: starCount,
         downloads: dl.monthly,
         weekly: dl.weekly,
@@ -99,7 +100,7 @@ async function collect() {
 }
 
 /** Puntos de la gráfica de descargas semanales (como la de npmjs.com) dentro de la caja x,y,w,h de la plantilla. */
-function sparkline(weekly, x = 250, y = 76, w = 135, h = 28) {
+function sparkline(weekly, x = 235, y = 60, w = 135, h = 28) {
   if (weekly.length < 2) return { line: '', area: '' };
   const max = Math.max(...weekly, 1);
   const line = weekly
@@ -118,7 +119,7 @@ function render(template, values) {
 
 function card(template, pkg, t) {
   const stars = compact(pkg.stars);
-  const downloadsX = 20 + 20 + stars.length * 8 + 22;
+  const downloadsX = 20 + stars.length * 8 + 22;
   const spark = sparkline(pkg.weekly);
   return render(template, {
     ...t,
@@ -135,9 +136,9 @@ function card(template, pkg, t) {
 }
 
 const picture = (pkg) =>
-  `<a href="https://www.npmjs.com/package/${pkg.name}"><picture>` +
+  `<a href="https://www.npmjs.com/package/${pkg.name}" target="_blank"><picture>` +
   `<source media="(prefers-color-scheme: dark)" srcset="${IMG_DIR}/${slug(pkg.name)}-dark.svg">` +
-  `<img src="${IMG_DIR}/${slug(pkg.name)}-light.svg" alt="${esc(pkg.name)}" width="49%"></picture></a>`;
+  `<img src="${IMG_DIR}/${slug(pkg.name)}-light.svg" alt="${esc(pkg.name)}" width="100%"></picture></a>`;
 
 const [pkgs, template] = await Promise.all([collect(), readFile(TEMPLATE, 'utf8')]);
 await mkdir(IMG_DIR, { recursive: true });
@@ -153,12 +154,34 @@ const stale = (await readdir(IMG_DIR)).filter((f) => /-(light|dark)\.svg$/.test(
 await Promise.all(stale.map((f) => unlink(`${IMG_DIR}/${f}`)));
 if (stale.length) console.log(`borradas: ${stale.join(', ')}`);
 
+// Tabla de dos columnas. Cada celda es una tarjeta: la imagen con los datos y debajo dos botones
+// (npm y Website), cada uno su propia imagen porque en GitHub una imagen solo puede llevar un enlace.
+// Los botones son los mismos SVG para todos los paquetes; solo cambia el enlace.
+const button = (kind, href, alt) =>
+  `<a href="${esc(href)}" target="_blank"><picture>` +
+  `<source media="(prefers-color-scheme: dark)" srcset="img/buttons/${kind}-dark.svg">` +
+  `<img src="img/buttons/${kind}-light.svg" alt="${esc(alt)}" width="48%"></picture></a>`;
+
+const cell = (pkg) =>
+  [
+    '<td width="50%" valign="top">',
+    `  ${picture(pkg)}`,
+    `  <p>${[
+      button('npm', `https://www.npmjs.com/package/${pkg.name}`, `${pkg.name} on npm`),
+      pkg.homepage && button('website', pkg.homepage, `Website of ${pkg.name}`),
+    ]
+      .filter(Boolean)
+      .join(' ')}</p>`,
+    '</td>',
+  ].join('\n');
+
 const rows = [];
 for (let i = 0; i < pkgs.length; i += 2) {
-  rows.push(`<p>\n${pkgs.slice(i, i + 2).map((p) => `  ${picture(p)}`).join('\n')}\n</p>`);
+  rows.push(`<tr>\n${pkgs.slice(i, i + 2).map(cell).join('\n')}\n</tr>`);
 }
+const table = `<table>\n${rows.join('\n')}\n</table>`;
 const readme = await readFile(README, 'utf8');
 const block = /<!-- npm-cards:start -->[\s\S]*?<!-- npm-cards:end -->/;
 if (!block.test(readme)) throw new Error('README sin marcadores npm-cards');
-await writeFile(README, readme.replace(block, `<!-- npm-cards:start -->\n${rows.join('\n\n')}\n<!-- npm-cards:end -->`));
+await writeFile(README, readme.replace(block, `<!-- npm-cards:start -->\n${table}\n<!-- npm-cards:end -->`));
 console.log(pkgs.map((p) => `${p.name}  ★${compact(p.stars)}  ↓${compact(p.downloads)}`).join('\n'));
