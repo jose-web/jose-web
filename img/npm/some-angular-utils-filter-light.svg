@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="370" height="148" viewBox="0 0 370 148" role="img" aria-label="@some-angular-utils/filter: Angular filter utility library 2 stars, 175 downloads per month" xmlns:c2pa="http://c2pa.org/manifest">
-  <title>@some-angular-utils/filter: Angular filter utility library 2 stars, 175 downloads per month</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="148" viewBox="0 0 370 148" role="img" aria-label="@some-angular-utils/filter: Angular filter utility library 2 stars, 255 downloads per month" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>@some-angular-utils/filter: Angular filter utility library 2 stars, 255 downloads per month</title>
   <!-- Sin marco: el marco lo pone la celda de la tabla del README. Debajo de la línea van los botones npm / Website. -->
 
   <text x="0" y="22" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="15" font-weight="600" fill="#0969da">@some-angular-utils/filter</text>
@@ -13,10 +13,10 @@
   <g transform="translate(50,67) scale(0.625)" fill="none" stroke="#59636e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 4v12M6 11l6 6 6-6M5 20h14"/>
   </g>
-  <text x="70" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#1f2328"><tspan font-weight="600">175</tspan><tspan fill="#59636e">/month</tspan></text>
+  <text x="70" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#1f2328"><tspan font-weight="600">255</tspan><tspan fill="#59636e">/month</tspan></text>
 
-  <polygon points="235,88 235.0,64.8 239.8,86.6 244.6,75.9 249.5,69.3 254.3,70.6 259.1,82.0 263.9,69.3 268.8,73.7 273.6,85.8 278.4,86.5 283.2,86.8 288.0,85.3 292.9,73.9 297.7,60.0 302.5,83.7 307.3,85.2 312.1,86.6 317.0,86.8 321.8,86.1 326.6,72.3 331.4,85.8 336.3,86.0 341.1,86.0 345.9,86.8 350.7,87.5 355.5,85.7 360.4,85.7 365.2,83.0 370.0,85.0 370,88" fill="#8250df" fill-opacity="0.15"/>
-  <polyline points="235.0,64.8 239.8,86.6 244.6,75.9 249.5,69.3 254.3,70.6 259.1,82.0 263.9,69.3 268.8,73.7 273.6,85.8 278.4,86.5 283.2,86.8 288.0,85.3 292.9,73.9 297.7,60.0 302.5,83.7 307.3,85.2 312.1,86.6 317.0,86.8 321.8,86.1 326.6,72.3 331.4,85.8 336.3,86.0 341.1,86.0 345.9,86.8 350.7,87.5 355.5,85.7 360.4,85.7 365.2,83.0 370.0,85.0" fill="none" stroke="#8250df" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="235,88 235.0,72.2 239.4,87.0 243.7,87.2 248.1,67.2 252.4,78.4 256.8,83.0 261.1,74.2 265.5,77.5 269.8,86.5 274.2,86.7 278.5,87.2 282.9,85.7 287.3,87.0 291.6,60.0 296.0,84.7 300.3,86.7 304.7,86.4 309.0,87.5 313.4,86.5 317.7,77.1 322.1,86.5 326.5,86.4 330.8,87.1 335.2,86.7 339.5,87.6 343.9,86.5 348.2,86.4 352.6,84.5 356.9,87.0 361.3,81.9 365.6,86.7 370.0,85.3 370,88" fill="#8250df" fill-opacity="0.15"/>
+  <polyline points="235.0,72.2 239.4,87.0 243.7,87.2 248.1,67.2 252.4,78.4 256.8,83.0 261.1,74.2 265.5,77.5 269.8,86.5 274.2,86.7 278.5,87.2 282.9,85.7 287.3,87.0 291.6,60.0 296.0,84.7 300.3,86.7 304.7,86.4 309.0,87.5 313.4,86.5 317.7,77.1 322.1,86.5 326.5,86.4 330.8,87.1 335.2,86.7 339.5,87.6 343.9,86.5 348.2,86.4 352.6,84.5 356.9,87.0 361.3,81.9 365.6,86.7 370.0,85.3" fill="none" stroke="#8250df" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 
   <rect x="0.5" y="96.5" width="369" height="35" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
   <text x="13" y="119" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1f2328"><tspan fill="#59636e">$</tspan> npm i @some-angular-utils/filter</text>
